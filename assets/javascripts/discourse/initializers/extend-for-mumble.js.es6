@@ -90,7 +90,7 @@ function setBadge(userCount)
 	if (badge == null && userCount > 0)
 	{
 		// No badge currently, need to add badge
-		var button = document.getElementsByClassName("mumble-dropdown")[0]?.children[0];
+		var button = document.getElementById("mumble-dropdown")?.firstElementChild;
 		if (button == null)
 			return; // too early for update, dropdown not yet added to ui
 		badge = document.createElement('div');

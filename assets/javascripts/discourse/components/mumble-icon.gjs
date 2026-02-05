@@ -42,10 +42,11 @@ export default class MumbleHeaderIcon extends Component
 	updateVisibility()
 	{
 		// I have no idea how to do this the discourse way >.<
+		// (Future note if ever refactoring, maybe see: https://github.com/discourse/discourse/commit/cb37490db83401a39c52cdf4a2c3d0dbd980bee2#diff-f48eb8a74615a54d8185558cdda53f7b70ea7ec15a925fb0b26c8933697465db
 		if (this.mumbleVisible)
 		{
 			document.getElementById("mumble-menu").style.display = 'block';
-			document.getElementsByClassName("mumble-dropdown")[0].classList.add('active');  // no idea how to get discourse to just use an id for the button >.<
+			document.getElementById("mumble-dropdown").firstElementChild.classList.add('active');
 
 			if (!this.addedEventHandler)
 			{
@@ -58,14 +59,14 @@ export default class MumbleHeaderIcon extends Component
 		else
 		{
 			document.getElementById("mumble-menu").style.display = 'none';
-			document.getElementsByClassName("mumble-dropdown")[0].classList.remove('active');  // no idea how to get discourse to just use an id for the button >.<
+			document.getElementById("mumble-dropdown").firstElementChild.classList.remove('active');
 		}
 	}
 
 	focusOutHandler(e)
 	{
 		// Did user click somewhere else?  If so, dismiss popup
-		if (e.target.closest('.mumble-dropdown') == null &&
+		if (e.target.closest('#mumble-dropdown') == null &&
 			e.target.closest('.mumble-menu-panel') == null)
 		{
 			this.mumbleVisible = false;
@@ -77,10 +78,10 @@ export default class MumbleHeaderIcon extends Component
 		<Dropdown
 			@title="mumble.icon.title"
 			@icon="microphone"
-			@className="mumble-dropdown"
 			@targetSelector=".mumble-menu-panel"
 			@onClick={{this.toggleMumbleMenu}}
 			@active={{this.mumbleVisible}}
+			id="mumble-dropdown"
 		/> 	
 		<div class="mumble-menu glimmer-mumble-menu" aria-live="polite" ...attributes>
 			<div class="menu-panel mumble-menu-panel drop-down" id='mumble-menu' data-max-width="500" style="display: none;">
