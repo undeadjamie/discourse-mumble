@@ -9,7 +9,7 @@ let mumbleIconWidget, mumblePanelWidget, mumbleData;
 
 function countUsers(channel) {
   let count = channel.users.length;
-  const siteSettings = Discourse.__container__.lookup("site-settings:main");
+  const siteSettings = Discourse.__container__.lookup("service:site-settings");
 
   channel.channels.forEach((chan) => {
     if ( chan !== siteSettings.mumble_afkchannel ) {
@@ -20,7 +20,7 @@ function countUsers(channel) {
 }
 
 function subscribeMumble() {
-  const messageBus = Discourse.__container__.lookup("message-bus:main");
+  const messageBus = Discourse.__container__.lookup("service:message-bus");
 
   messageBus.subscribe("/mumble", (result) => {
     if (result.data) {
@@ -120,7 +120,7 @@ function renderBadge()
 
 function renderPanel()
 {
-	const siteSettings = Discourse.__container__.lookup("site-settings:main");
+	const siteSettings = Discourse.__container__.lookup("service:site-settings");
 
 	let panel = document.getElementById("mumble-menu");
 	if (panel == null)
@@ -180,7 +180,7 @@ export function requestInitialData()
 export default {
   name: 'extend-for-mumble',
   initialize(container) {
-    const siteSettings = container.lookup("site-settings:main");
+    const siteSettings = container.lookup("service:site-settings");
     if (siteSettings.mumble_enabled) {
       withPluginApi('0.1', initMumbleWidget);
       subscribeMumble();
